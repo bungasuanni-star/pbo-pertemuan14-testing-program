@@ -68,6 +68,6 @@ validasi dan pesan error yang sama persis.
 - `Produk.php` — class Produk dengan validasi pada setter.
 - `tes_manual.php` — pengujian manual dengan assertion.
 - `tes_test_case.php` — pengujian otomatis TC-01 sampai TC-12.
-- `LAPORAN.md` — laporan praktikum lengkap versi Markdown.
-- `index.html` — halaman live web GitHub Pages.
+- `index.php` — versi full PHP (form + test case dijalankan server PHP, misalnya XAMPP/hosting PHP).
+- `index.html` — halaman live web GitHub Pages (demo port JavaScript, karena Pages tidak menjalankan PHP).
 - `output-tes-manual.txt`, `output-test-case.txt` — output asli program PHP.
