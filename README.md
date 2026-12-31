@@ -57,11 +57,13 @@ adalah skenario berisiko tambahan di luar TC-01 sampai TC-10.
 
 ## Live Web
 
-`index.html` adalah halaman statis untuk GitHub Pages berisi demo
-interaktif dan tombol menjalankan seluruh test case di browser. Demo
-tersebut adalah port JavaScript dari logika PHP (GitHub Pages hanya
-menyajikan file statis, PHP tidak berjalan di sana), dengan aturan
-validasi dan pesan error yang sama persis.
+GitHub Pages hanya menyajikan file statis dan tidak menjalankan PHP
+di server, jadi `index.html` memuat interpreter PHP asli versi
+WebAssembly (@php-wasm/web) di browser pengunjung, lalu menjalankan
+`index.php` yang sama persis dengan yang ada di repo ini. Form dan
+tombol test case diproses oleh kode PHP tersebut, bukan port
+JavaScript. `index.php` juga bisa dijalankan apa adanya di
+XAMPP/hosting PHP.
 
 ## Isi Repo
 
@@ -69,5 +71,5 @@ validasi dan pesan error yang sama persis.
 - `tes_manual.php` — pengujian manual dengan assertion.
 - `tes_test_case.php` — pengujian otomatis TC-01 sampai TC-12.
 - `index.php` — versi full PHP (form + test case dijalankan server PHP, misalnya XAMPP/hosting PHP).
-- `index.html` — halaman live web GitHub Pages (demo port JavaScript, karena Pages tidak menjalankan PHP).
+- `index.html` — pemuat live web GitHub Pages yang menjalankan `index.php` dengan PHP WebAssembly di browser.
 - `output-tes-manual.txt`, `output-test-case.txt` — output asli program PHP.
