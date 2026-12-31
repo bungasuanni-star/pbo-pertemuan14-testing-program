@@ -7,7 +7,6 @@ manual serta test case TC-01 sampai TC-12.
 - **Nama:** Khalilurrahman
 - **NPM:** 2514370150
 - **Mata Kuliah:** Pemrograman Berbasis Objek
-- **Dosen Pengampu:** Hardiansyah Putra, S.T., M.Kom.
 
 ## Aturan Validasi Class Produk
 

@@ -6,8 +6,6 @@ NPM: 2514370150
 
 Mata Kuliah: Pemrograman Berbasis Objek
 
-Dosen Pengampu: Hardiansyah Putra, S.T., M.Kom.
-
 
 ## I. Pendahuluan
 
