@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Testing Program — PBO Pertemuan 14</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#ffffff;--teks:#1c2333;--redup:#5a6478;
+        --aksen:#2456c8;--hijau:#177245;--merah:#b3261e;--garis:#d8deeb;
+        --kode-bg:#171a26;--kode-teks:#e8eaf2}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+       background:var(--bg);color:var(--teks);line-height:1.6}
+  header{background:linear-gradient(135deg,#1d3f8f,#2456c8);color:#fff;
+         padding:2.2rem 1rem 1.8rem;text-align:center}
+  header h1{margin:0 0 .4rem;font-size:clamp(1.5rem,4.5vw,2.3rem)}
+  header p{margin:.15rem 0;opacity:.92}
+  main{max-width:960px;margin:0 auto;padding:1rem}
+  section{background:var(--card);border:1px solid var(--garis);
+          border-radius:14px;padding:1.2rem 1.3rem;margin:1rem 0;
+          box-shadow:0 2px 10px rgba(28,35,51,.06)}
+  h2{margin-top:0;font-size:1.25rem}
+  .dua{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  @media(max-width:640px){.dua{grid-template-columns:1fr}}
+  .kotak{border:1px solid var(--garis);border-radius:10px;padding:.9rem 1rem}
+  .kotak h3{margin:.1rem 0 .4rem}
+  label{display:block;font-weight:600;margin:.7rem 0 .25rem}
+  input{width:100%;padding:.6rem .7rem;border:1px solid var(--garis);
+        border-radius:8px;font-size:1rem}
+  button{background:var(--aksen);color:#fff;border:0;border-radius:9px;
+         padding:.7rem 1.2rem;font-size:1rem;font-weight:600;cursor:pointer;
+         margin-top:1rem}
+  button:hover{filter:brightness(1.1)}
+  .hasil{margin-top:1rem;padding:.85rem 1rem;border-radius:10px;display:none;
+         word-break:break-word}
+  .hasil.sukses{display:block;background:#e5f4ec;color:var(--hijau);
+                border:1px solid #b7e0c8}
+  .hasil.gagal{display:block;background:#fdecea;color:var(--merah);
+               border:1px solid #f3c2bf}
+  .catatan{background:#fff7e0;border:1px solid #eed9a0;border-radius:10px;
+           padding:.8rem 1rem}
+  .bungkus-tabel{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:.9rem;margin-top:1rem}
+  th,td{border:1px solid var(--garis);padding:.45rem .55rem;text-align:left;
+        vertical-align:top}
+  th{background:#eef2fc}
+  td.lulus{color:var(--hijau);font-weight:700}
+  td.gagal{color:var(--merah);font-weight:700}
+  pre{background:var(--kode-bg);color:var(--kode-teks);border-radius:10px;
+      padding:1rem;overflow-x:auto;font-size:.85rem;line-height:1.5}
+  footer{text-align:center;color:var(--redup);padding:1.5rem 1rem 2.5rem;
+         font-size:.92rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Testing Program — PBO Pertemuan 14</h1>
+  <p>Praktik pengujian program berbahasa PHP pada class Produk</p>
+  <p>Khalilurrahman (2514370150) · Pemrograman Berbasis Objek ·
+     Dosen Pengampu: Hardiansyah Putra, S.T., M.Kom.</p>
+</header>
+<main>
+  <section>
+    <h2>Testing vs Debugging</h2>
+    <div class="dua">
+      <div class="kotak">
+        <h3>Testing</h3>
+        <p>Kegiatan terencana untuk mengevaluasi apakah perangkat lunak
+        memenuhi kebutuhan dan menemukan cacat. Contohnya menjalankan
+        test case kode produk <code>PRD00A</code> dan mencatat bahwa
+        input tersebut harus ditolak.</p>
+      </div>
+      <div class="kotak">
+        <h3>Debugging</h3>
+        <p>Menelusuri penyebab masalah yang ditemukan oleh testing, lalu
+        memperbaikinya. Contohnya memeriksa pola <code>preg_match()</code>
+        pada <code>setKode()</code> bila kode tidak valid ternyata diterima.</p>
+      </div>
+    </div>
+    <p>Pemetaan konsep pada praktik ini: format kode produk untuk kelas
+    ekuivalensi, rentang stok 0–1000 untuk analisis nilai batas,
+    nama/kategori kosong untuk skenario negatif, dan nama dengan spasi
+    tepi untuk memeriksa <code>trim()</code>.</p>
+  </section>
+
+  <section>
+    <h2>Demo Interaktif: Buat Object Produk</h2>
+    <p class="catatan"><strong>Catatan jujur:</strong> demo di browser ini
+    adalah port JavaScript dari logika PHP, bukan PHP yang berjalan di
+    GitHub Pages (Pages hanya menyajikan file statis). Aturan validasi
+    dan pesan errornya meniru persis class <code>Produk</code> di
+    <code>Produk.php</code>.</p>
+    <form id="form-produk">
+      <label for="kode">Kode Produk (format PRD + 3 digit angka)</label>
+      <input id="kode" value="PRD001" autocomplete="off">
+      <label for="nama">Nama Produk</label>
+      <input id="nama" value="Kopi Arabika" autocomplete="off">
+      <label for="kategori">Kategori Produk</label>
+      <input id="kategori" value="Minuman" autocomplete="off">
+      <label for="stok">Stok (0–1000)</label>
+      <input id="stok" type="number" value="25">
+      <button type="submit">Buat Object Produk</button>
+    </form>
+    <div id="hasil-demo" class="hasil" role="status"></div>
+  </section>
+
+  <section>
+    <h2>Jalankan Semua Test Case</h2>
+    <p>Tombol ini menjalankan TC-01 sampai TC-12 di browser dengan
+    logika yang sama seperti <code>tes_test_case.php</code>. Hasilnya
+    konsisten dengan output asli program PHP di bawah.</p>
+    <button id="tombol-tes" type="button">Jalankan Semua Test Case</button>
+    <div class="bungkus-tabel" id="wadah-tabel"></div>
+    <p id="ringkasan-tes"></p>
+  </section>
+
+  <section>
+    <h2>Kode Produk.php</h2>
+    <pre>&lt;?php
+declare(strict_types=1);
+
+class Produk
+{
+    private string $kode;
+    private string $nama;
+    private string $kategori;
+    private int $stok;
+
+    public function __construct(string $kode, string $nama, string $kategori, int $stok)
+    {
+        $this-&gt;setKode($kode);
+        $this-&gt;setNama($nama);
+        $this-&gt;setKategori($kategori);
+        $this-&gt;setStok($stok);
+    }
+
+    public function setKode(string $kode): void
+    {
+        if (!preg_match(&#x27;/^PRD[0-9]{3}$/&#x27;, $kode)) {
+            throw new InvalidArgumentException(
+                &#x27;Kode produk harus berformat PRD diikuti 3 digit angka.&#x27;
+            );
+        }
+        $this-&gt;kode = $kode;
+    }
+
+    public function setNama(string $nama): void
+    {
+        $nama = trim($nama);
+        if ($nama === &#x27;&#x27;) {
+            throw new InvalidArgumentException(&#x27;Nama produk tidak boleh kosong.&#x27;);
+        }
+        $this-&gt;nama = $nama;
+    }
+
+    public function setKategori(string $kategori): void
+    {
+        $kategori = trim($kategori);
+        if ($kategori === &#x27;&#x27;) {
+            throw new InvalidArgumentException(&#x27;Kategori produk tidak boleh kosong.&#x27;);
+        }
+        $this-&gt;kategori = $kategori;
+    }
+
+    public function setStok(int $stok): void
+    {
+        if ($stok &lt; 0 || $stok &gt; 1000) {
+            throw new InvalidArgumentException(
+                &#x27;Stok harus berada pada rentang 0 sampai 1000.&#x27;
+            );
+        }
+        $this-&gt;stok = $stok;
+    }
+
+    public function getKode(): string
+    {
+        return $this-&gt;kode;
+    }
+
+    public function getNama(): string
+    {
+        return $this-&gt;nama;
+    }
+
+    public function getKategori(): string
+    {
+        return $this-&gt;kategori;
+    }
+
+    public function getStok(): int
+    {
+        return $this-&gt;stok;
+    }
+
+    public function tampilkanData(): string
+    {
+        return &quot;{$this-&gt;kode} | {$this-&gt;nama} | &quot; .
+            &quot;{$this-&gt;kategori} | &quot; .
+            &quot;Stok {$this-&gt;stok}&quot;;
+    }
+}</pre>
+    <h2>Kode tes_manual.php</h2>
+    <pre>&lt;?php
+declare(strict_types=1);
+
+require_once &#x27;Produk.php&#x27;;
+
+function pastikan(bool $kondisi, string $pesan): void
+{
+    if (!$kondisi) {
+        throw new RuntimeException(&quot;GAGAL: &quot; . $pesan);
+    }
+}
+
+// Skenario valid: buat object dengan data benar, lalu periksa tiap getter.
+$produk = new Produk(&quot;PRD001&quot;, &quot;Kopi Arabika&quot;, &quot;Minuman&quot;, 25);
+
+echo &quot;Data produk: &quot; . $produk-&gt;tampilkanData() . &quot;\n&quot;;
+
+pastikan($produk-&gt;getKode() === &quot;PRD001&quot;, &quot;Kode produk harus sesuai.&quot;);
+echo &quot;LULUS: getKode() mengembalikan \&quot;PRD001\&quot;.\n&quot;;
+
+pastikan($produk-&gt;getNama() === &quot;Kopi Arabika&quot;, &quot;Nama produk harus sesuai.&quot;);
+echo &quot;LULUS: getNama() mengembalikan \&quot;Kopi Arabika\&quot;.\n&quot;;
+
+pastikan($produk-&gt;getKategori() === &quot;Minuman&quot;, &quot;Kategori produk harus sesuai.&quot;);
+echo &quot;LULUS: getKategori() mengembalikan \&quot;Minuman\&quot;.\n&quot;;
+
+pastikan($produk-&gt;getStok() === 25, &quot;Stok harus sesuai.&quot;);
+echo &quot;LULUS: getStok() mengembalikan 25.\n&quot;;
+
+// Skenario negatif: input salah harus memicu exception; bila tidak, tes gagal.
+try {
+    $produk-&gt;setKode(&quot;PRD00A&quot;);
+    throw new RuntimeException(
+        &quot;GAGAL: Kode produk tidak valid seharusnya ditolak.&quot;
+    );
+} catch (InvalidArgumentException $e) {
+    echo &quot;LULUS: Kode produk tidak valid ditolak. (&quot; . $e-&gt;getMessage() . &quot;)\n&quot;;
+}
+
+echo &quot;LULUS: seluruh pemeriksaan dasar selesai.\n&quot;;</pre>
+  </section>
+
+  <section>
+    <h2>Output Asli Program PHP</h2>
+    <h3>php tes_manual.php</h3>
+    <pre>Data produk: PRD001 | Kopi Arabika | Minuman | Stok 25
+LULUS: getKode() mengembalikan &quot;PRD001&quot;.
+LULUS: getNama() mengembalikan &quot;Kopi Arabika&quot;.
+LULUS: getKategori() mengembalikan &quot;Minuman&quot;.
+LULUS: getStok() mengembalikan 25.
+LULUS: Kode produk tidak valid ditolak. (Kode produk harus berformat PRD diikuti 3 digit angka.)
+LULUS: seluruh pemeriksaan dasar selesai.</pre>
+    <h3>php tes_test_case.php</h3>
+    <pre>Hasil Pengujian Class Produk (Pertemuan 14 - Testing Program)
+========================================================================
+TC-01 | Kode produk valid
+      Input     : PRD001
+      Diharapkan: Object berhasil dibuat
+      Aktual    : Object berhasil dibuat: PRD001 | Kopi Arabika | Minuman | Stok 25
+      Status    : LULUS
+TC-02 | Kode kurang digit
+      Input     : PRD01
+      Diharapkan: Exception ditampilkan
+      Aktual    : Exception: Kode produk harus berformat PRD diikuti 3 digit angka.
+      Status    : LULUS
+TC-03 | Kode mengandung huruf di posisi digit
+      Input     : PRD00A
+      Diharapkan: Exception ditampilkan
+      Aktual    : Exception: Kode produk harus berformat PRD diikuti 3 digit angka.
+      Status    : LULUS
+TC-04 | Nama produk kosong/spasi
+      Input     : (spasi)
+      Diharapkan: Exception ditampilkan
+      Aktual    : Exception: Nama produk tidak boleh kosong.
+      Status    : LULUS
+TC-05 | Kategori produk kosong
+      Input     : (kosong)
+      Diharapkan: Exception ditampilkan
+      Aktual    : Exception: Kategori produk tidak boleh kosong.
+      Status    : LULUS
+TC-06 | Stok batas bawah
+      Input     : 0
+      Diharapkan: Diterima
+      Aktual    : Diterima, stok = 0
+      Status    : LULUS
+TC-07 | Stok batas atas
+      Input     : 1000
+      Diharapkan: Diterima
+      Aktual    : Diterima, stok = 1000
+      Status    : LULUS
+TC-08 | Stok di bawah batas
+      Input     : -1
+      Diharapkan: Exception ditampilkan
+      Aktual    : Exception: Stok harus berada pada rentang 0 sampai 1000.
+      Status    : LULUS
+TC-09 | Stok di atas batas
+      Input     : 1001
+      Diharapkan: Exception ditampilkan
+      Aktual    : Exception: Stok harus berada pada rentang 0 sampai 1000.
+      Status    : LULUS
+TC-10 | Nama dengan spasi tepi
+      Input     : &quot; Teh Melati &quot;
+      Diharapkan: Nama disimpan tanpa spasi tepi
+      Aktual    : Nama tersimpan: &quot;Teh Melati&quot;
+      Status    : LULUS
+TC-11 | Kode huruf kecil (tambahan)
+      Input     : prd001
+      Diharapkan: Exception ditampilkan
+      Aktual    : Exception: Kode produk harus berformat PRD diikuti 3 digit angka.
+      Status    : LULUS
+TC-12 | Regression: ubah stok, kode tetap valid (tambahan)
+      Input     : stok 25 -&gt; 30
+      Diharapkan: Stok berubah, kode tetap PRD001
+      Aktual    : Stok = 30, kode = PRD001
+      Status    : LULUS
+========================================================================
+Ringkasan: 12 dari 12 test case LULUS, 0 GAGAL.</pre>
+  </section>
+</main>
+<footer>Laporan lengkap tersedia di LAPORAN.md pada repo ini.</footer>
+<script>
+"use strict";
+// Port JavaScript dari class Produk (Produk.php).
+class Produk {
+  constructor(kode, nama, kategori, stok) {
+    this.setKode(kode);
+    this.setNama(nama);
+    this.setKategori(kategori);
+    this.setStok(stok);
+  }
+  setKode(kode) {
+    if (!/^PRD[0-9]{3}$/.test(kode)) {
+      throw new Error("Kode produk harus berformat PRD diikuti 3 digit angka.");
+    }
+    this.kode = kode;
+  }
+  setNama(nama) {
+    nama = nama.trim();
+    if (nama === "") throw new Error("Nama produk tidak boleh kosong.");
+    this.nama = nama;
+  }
+  setKategori(kategori) {
+    kategori = kategori.trim();
+    if (kategori === "") throw new Error("Kategori produk tidak boleh kosong.");
+    this.kategori = kategori;
+  }
+  setStok(stok) {
+    if (!Number.isInteger(stok) || stok < 0 || stok > 1000) {
+      throw new Error("Stok harus berada pada rentang 0 sampai 1000.");
+    }
+    this.stok = stok;
+  }
+  getKode() { return this.kode; }
+  getNama() { return this.nama; }
+  getKategori() { return this.kategori; }
+  getStok() { return this.stok; }
+  tampilkanData() {
+    return this.kode + " | " + this.nama + " | " + this.kategori +
+           " | Stok " + this.stok;
+  }
+}
+
+document.getElementById("form-produk").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var kotak = document.getElementById("hasil-demo");
+  try {
+    var p = new Produk(
+      document.getElementById("kode").value,
+      document.getElementById("nama").value,
+      document.getElementById("kategori").value,
+      Number(document.getElementById("stok").value)
+    );
+    kotak.className = "hasil sukses";
+    kotak.textContent = "Object berhasil dibuat: " + p.tampilkanData();
+  } catch (err) {
+    kotak.className = "hasil gagal";
+    kotak.textContent = "Ditolak: " + err.message;
+  }
+});
+
+function harapkanException(aksi) {
+  return function () {
+    try {
+      aksi();
+      return [false, "Tidak ada exception (input diterima)"];
+    } catch (err) {
+      return [true, "Exception: " + err.message];
+    }
+  };
+}
+
+var daftarTes = [
+  ["TC-01", "Kode produk valid", "PRD001", "Object berhasil dibuat",
+    function () { return [true, "Object berhasil dibuat: " +
+      new Produk("PRD001", "Kopi Arabika", "Minuman", 25).tampilkanData()]; }],
+  ["TC-02", "Kode kurang digit", "PRD01", "Exception ditampilkan",
+    harapkanException(function () { new Produk("PRD01", "Kopi Arabika", "Minuman", 25); })],
+  ["TC-03", "Kode mengandung huruf di posisi digit", "PRD00A", "Exception ditampilkan",
+    harapkanException(function () { new Produk("PRD00A", "Kopi Arabika", "Minuman", 25); })],
+  ["TC-04", "Nama produk kosong/spasi", "(spasi)", "Exception ditampilkan",
+    harapkanException(function () { new Produk("PRD001", "   ", "Minuman", 25); })],
+  ["TC-05", "Kategori produk kosong", "(kosong)", "Exception ditampilkan",
+    harapkanException(function () { new Produk("PRD001", "Kopi Arabika", "", 25); })],
+  ["TC-06", "Stok batas bawah", "0", "Diterima",
+    function () { var p = new Produk("PRD001", "Kopi Arabika", "Minuman", 0);
+      return [p.getStok() === 0, "Diterima, stok = " + p.getStok()]; }],
+  ["TC-07", "Stok batas atas", "1000", "Diterima",
+    function () { var p = new Produk("PRD001", "Kopi Arabika", "Minuman", 1000);
+      return [p.getStok() === 1000, "Diterima, stok = " + p.getStok()]; }],
+  ["TC-08", "Stok di bawah batas", "-1", "Exception ditampilkan",
+    harapkanException(function () { new Produk("PRD001", "Kopi Arabika", "Minuman", -1); })],
+  ["TC-09", "Stok di atas batas", "1001", "Exception ditampilkan",
+    harapkanException(function () { new Produk("PRD001", "Kopi Arabika", "Minuman", 1001); })],
+  ["TC-10", "Nama dengan spasi tepi", "\" Teh Melati \"", "Nama disimpan tanpa spasi tepi",
+    function () { var p = new Produk("PRD002", " Teh Melati ", "Minuman", 40);
+      return [p.getNama() === "Teh Melati", "Nama tersimpan: \"" + p.getNama() + "\""]; }],
+  ["TC-11", "Kode huruf kecil (tambahan)", "prd001", "Exception ditampilkan",
+    harapkanException(function () { new Produk("prd001", "Kopi Arabika", "Minuman", 25); })],
+  ["TC-12", "Regression: ubah stok, kode tetap valid (tambahan)", "stok 25 -> 30",
+    "Stok berubah, kode tetap PRD001",
+    function () { var p = new Produk("PRD001", "Kopi Arabika", "Minuman", 25);
+      p.setStok(30);
+      return [p.getStok() === 30 && p.getKode() === "PRD001",
+              "Stok = " + p.getStok() + ", kode = " + p.getKode()]; }]
+];
+
+document.getElementById("tombol-tes").addEventListener("click", function () {
+  var lulus = 0;
+  var htmlTabel = "<table><thead><tr><th>ID</th><th>Skenario</th><th>Input</th>" +
+    "<th>Diharapkan</th><th>Aktual</th><th>Status</th></tr></thead><tbody>";
+  daftarTes.forEach(function (tes) {
+    var hasil;
+    try { hasil = tes[4](); }
+    catch (err) { hasil = [false, "Exception: " + err.message]; }
+    var status = hasil[0] ? "LULUS" : "GAGAL";
+    if (hasil[0]) lulus++;
+    htmlTabel += "<tr><td>" + tes[0] + "</td><td>" + tes[1] + "</td><td>" +
+      tes[2] + "</td><td>" + tes[3] + "</td><td>" + hasil[1] +
+      "</td><td class=\"" + status.toLowerCase() + "\">" + status + "</td></tr>";
+  });
+  htmlTabel += "</tbody></table>";
+  document.getElementById("wadah-tabel").innerHTML = htmlTabel;
+  document.getElementById("ringkasan-tes").textContent =
+    "Ringkasan: " + lulus + " dari " + daftarTes.length +
+    " test case LULUS, " + (daftarTes.length - lulus) + " GAGAL.";
+});
+</script>
+</body>
+</html>

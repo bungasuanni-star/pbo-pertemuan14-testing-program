@@ -1,0 +1,64 @@
+Hasil Pengujian Class Produk (Pertemuan 14 - Testing Program)
+========================================================================
+TC-01 | Kode produk valid
+      Input     : PRD001
+      Diharapkan: Object berhasil dibuat
+      Aktual    : Object berhasil dibuat: PRD001 | Kopi Arabika | Minuman | Stok 25
+      Status    : LULUS
+TC-02 | Kode kurang digit
+      Input     : PRD01
+      Diharapkan: Exception ditampilkan
+      Aktual    : Exception: Kode produk harus berformat PRD diikuti 3 digit angka.
+      Status    : LULUS
+TC-03 | Kode mengandung huruf di posisi digit
+      Input     : PRD00A
+      Diharapkan: Exception ditampilkan
+      Aktual    : Exception: Kode produk harus berformat PRD diikuti 3 digit angka.
+      Status    : LULUS
+TC-04 | Nama produk kosong/spasi
+      Input     : (spasi)
+      Diharapkan: Exception ditampilkan
+      Aktual    : Exception: Nama produk tidak boleh kosong.
+      Status    : LULUS
+TC-05 | Kategori produk kosong
+      Input     : (kosong)
+      Diharapkan: Exception ditampilkan
+      Aktual    : Exception: Kategori produk tidak boleh kosong.
+      Status    : LULUS
+TC-06 | Stok batas bawah
+      Input     : 0
+      Diharapkan: Diterima
+      Aktual    : Diterima, stok = 0
+      Status    : LULUS
+TC-07 | Stok batas atas
+      Input     : 1000
+      Diharapkan: Diterima
+      Aktual    : Diterima, stok = 1000
+      Status    : LULUS
+TC-08 | Stok di bawah batas
+      Input     : -1
+      Diharapkan: Exception ditampilkan
+      Aktual    : Exception: Stok harus berada pada rentang 0 sampai 1000.
+      Status    : LULUS
+TC-09 | Stok di atas batas
+      Input     : 1001
+      Diharapkan: Exception ditampilkan
+      Aktual    : Exception: Stok harus berada pada rentang 0 sampai 1000.
+      Status    : LULUS
+TC-10 | Nama dengan spasi tepi
+      Input     : " Teh Melati "
+      Diharapkan: Nama disimpan tanpa spasi tepi
+      Aktual    : Nama tersimpan: "Teh Melati"
+      Status    : LULUS
+TC-11 | Kode huruf kecil (tambahan)
+      Input     : prd001
+      Diharapkan: Exception ditampilkan
+      Aktual    : Exception: Kode produk harus berformat PRD diikuti 3 digit angka.
+      Status    : LULUS
+TC-12 | Regression: ubah stok, kode tetap valid (tambahan)
+      Input     : stok 25 -> 30
+      Diharapkan: Stok berubah, kode tetap PRD001
+      Aktual    : Stok = 30, kode = PRD001
+      Status    : LULUS
+========================================================================
+Ringkasan: 12 dari 12 test case LULUS, 0 GAGAL.

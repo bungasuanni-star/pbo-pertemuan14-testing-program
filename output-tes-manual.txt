@@ -1,0 +1,7 @@
+Data produk: PRD001 | Kopi Arabika | Minuman | Stok 25
+LULUS: getKode() mengembalikan "PRD001".
+LULUS: getNama() mengembalikan "Kopi Arabika".
+LULUS: getKategori() mengembalikan "Minuman".
+LULUS: getStok() mengembalikan 25.
+LULUS: Kode produk tidak valid ditolak. (Kode produk harus berformat PRD diikuti 3 digit angka.)
+LULUS: seluruh pemeriksaan dasar selesai.
