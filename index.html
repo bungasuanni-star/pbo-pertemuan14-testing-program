@@ -17,9 +17,17 @@
 <div id="status">Memuat interpreter PHP (WebAssembly) untuk menjalankan <code>index.php</code>…</div>
 <iframe id="layar" title="index.php"></iframe>
 
+<script type="importmap">
+{
+  "imports": {
+    "@php-wasm/universal": "https://esm.sh/@php-wasm/universal@3.1.73",
+    "@php-wasm/web": "https://esm.sh/@php-wasm/web@3.1.73?external=@php-wasm/universal"
+  }
+}
+</script>
 <script type="module">
-import { PHP, PHPRequestHandler } from 'https://esm.run/@php-wasm/universal@3.1.73';
-import { loadWebRuntime } from 'https://esm.run/@php-wasm/web@3.1.73';
+import { PHP, PHPRequestHandler } from '@php-wasm/universal';
+import { loadWebRuntime } from '@php-wasm/web';
 
 const statusEl = document.getElementById('status');
 const layar = document.getElementById('layar');
